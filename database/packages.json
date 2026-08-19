@@ -1,0 +1,323 @@
+[
+{
+    "id": "ff-50",
+    "game_id": "ff",
+    "name": "50 💎",
+    "diamonds": 50,
+    "price": 0.50,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+
+  {
+    "id": "ff-100",
+    "game_id": "ff",
+    "name": "100 💎",
+    "diamonds": 50,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "ff-210",
+    "game_id": "ff",
+    "name": "210 💎",
+    "diamonds":210,
+    "price": 1.99,
+    "price_khr": 8000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "ff-520",
+    "game_id": "ff",
+    "name": "520 💎",
+    "diamonds": 520,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 31,
+    "popular": true
+  },
+  {
+    "id": "ff-1500",
+    "game_id": "ff",
+    "name": "1500 💎",
+    "diamonds": 1500,
+    "price": 9.99,
+    "price_khr": 32000,
+    "bonus": 52,
+    "popular": true
+  },
+  {
+    "id": "ff-2200",
+    "game_id": "ff",
+    "name": "2200 💎",
+    "diamonds": 2200,
+    "price": 15.99,
+    "price_khr": 64000,
+    "bonus": 106,
+    "popular": true
+  },
+  {
+    "id": "ff-5500",
+    "game_id": "ff",
+    "name": "5500 💎",
+    "diamonds": 5500,
+    "price": 49.99,
+    "price_khr": 128000,
+    "bonus": 218,
+    "popular": false
+  },
+  {
+    "id": "ff-15000",
+    "game_id": "ff",
+    "name": "15000 💎",
+    "diamonds": 15000,
+    "price": 99.99,
+    "price_khr": 320000,
+    "bonus": 560,
+    "popular": false
+  },
+  {
+    "id": "ml-50",
+    "game_id": "mlbb",
+    "name": "50 💎 + 5",
+    "diamonds": 55,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 5,
+    "popular": false
+  },
+  {
+    "id": "ml-150",
+    "game_id": "mlbb",
+    "name": "150 💎 + 15",
+    "diamonds": 165,
+    "price": 2.99,
+    "price_khr": 12000,
+    "bonus": 15,
+    "popular": true
+  },
+  {
+    "id": "ml-250",
+    "game_id": "mlbb",
+    "name": "250 💎 + 25",
+    "diamonds": 275,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 25,
+    "popular": true
+  },
+  {
+    "id": "ml-500",
+    "game_id": "mlbb",
+    "name": "500 💎 + 65",
+    "diamonds": 565,
+    "price": 9.99,
+    "price_khr": 40000,
+    "bonus": 65,
+    "popular": true
+  },
+  {
+    "id": "ml-1000",
+    "game_id": "mlbb",
+    "name": "1000 💎 + 150",
+    "diamonds": 1150,
+    "price": 19.99,
+    "price_khr": 80000,
+    "bonus": 150,
+    "popular": false
+  },
+  {
+    "id": "pubg-60",
+    "game_id": "pubg",
+    "name": "60 UC",
+    "diamonds": 60,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "pubg-325",
+    "game_id": "pubg",
+    "name": "325 UC",
+    "diamonds": 325,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "pubg-660",
+    "game_id": "pubg",
+    "name": "660 UC",
+    "diamonds": 660,
+    "price": 9.99,
+    "price_khr": 40000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "pubg-1800",
+    "game_id": "pubg",
+    "name": "1800 UC",
+    "diamonds": 1800,
+    "price": 24.99,
+    "price_khr": 100000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "hok-60",
+    "game_id": "hok",
+    "name": "60 Tokens",
+    "diamonds": 60,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "hok-300",
+    "game_id": "hok",
+    "name": "300 Tokens",
+    "diamonds": 300,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "hok-980",
+    "game_id": "hok",
+    "name": "980 Tokens",
+    "diamonds": 980,
+    "price": 14.99,
+    "price_khr": 60000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "gi-60",
+    "game_id": "genshin",
+    "name": "60 Genesis",
+    "diamonds": 60,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "gi-300",
+    "game_id": "genshin",
+    "name": "300 Genesis",
+    "diamonds": 300,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "gi-980",
+    "game_id": "genshin",
+    "name": "980 Genesis",
+    "diamonds": 980,
+    "price": 14.99,
+    "price_khr": 60000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "rb-80",
+    "game_id": "roblox",
+    "name": "80 Robux",
+    "diamonds": 80,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "rb-400",
+    "game_id": "roblox",
+    "name": "400 Robux",
+    "diamonds": 400,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "rb-800",
+    "game_id": "roblox",
+    "name": "800 Robux",
+    "diamonds": 800,
+    "price": 9.99,
+    "price_khr": 40000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "cod-80",
+    "game_id": "codm",
+    "name": "80 CP",
+    "diamonds": 80,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "cod-400",
+    "game_id": "codm",
+    "name": "400 CP",
+    "diamonds": 400,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "cod-800",
+    "game_id": "codm",
+    "name": "800 CP",
+    "diamonds": 800,
+    "price": 9.99,
+    "price_khr": 40000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "bs-60",
+    "game_id": "blood",
+    "name": "60 Gold",
+    "diamonds": 60,
+    "price": 0.99,
+    "price_khr": 4000,
+    "bonus": 0,
+    "popular": false
+  },
+  {
+    "id": "bs-300",
+    "game_id": "blood",
+    "name": "300 Gold",
+    "diamonds": 300,
+    "price": 4.99,
+    "price_khr": 20000,
+    "bonus": 0,
+    "popular": true
+  },
+  {
+    "id": "bs-680",
+    "game_id": "blood",
+    "name": "680 Gold",
+    "diamonds": 680,
+    "price": 9.99,
+    "price_khr": 40000,
+    "bonus": 0,
+    "popular": true
+  }
+]

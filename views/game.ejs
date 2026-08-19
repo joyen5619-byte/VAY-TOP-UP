@@ -1,0 +1,124 @@
+<%- include('partials/header') %>
+
+<div class="mb-6">
+  <a href="/" class="text-blue-400 hover:text-orange-400 text-sm">← ត្រលប់</a>
+</div>
+
+<div class="flex items-center gap-4 mb-8">
+  <div class="text-5xl"><%= game.icon %></div>
+  <div>
+    <h1 class="text-2xl md:text-3xl font-bold" style="color: <%= game.color %>"><%= game.name_km %></h1>
+    <p class="text-blue-400">ជ្រើសរើសកញ្ចប់ពេជ្រ</p>
+  </div>
+</div>
+
+<form id="orderForm" class="space-y-6">
+  <!-- Packages -->
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+    <% packages.forEach(pkg => { %>
+      <label class="pkg-card bg-[#1c1c26] rounded-xl p-4 cursor-pointer relative">
+        <input type="radio" name="package_id" value="<%= pkg.id %>" class="hidden" required>
+        <% if (pkg.popular) { %>
+          <span class="absolute -top-2 -right-2 bg-orange-500 text-xs px-2 py-0.5 rounded-full">ពេញនិយម</span>
+        <% } %>
+        <div class="text-center">
+          <div class="text-xl font-bold text-orange-400"><%= pkg.name %></div>
+          <% if (pkg.bonus > 0) { %>
+            <div class="text-green-400 text-xs mt-1">+<%= pkg.bonus %> បន្ថែម</div>
+          <% } %>
+          <div class="mt-3 text-lg font-semibold">$<%= pkg.price.toFixed(2) %></div>
+          <div class="text-gray-500 text-xs"><%= pkg.price_khr.toLocaleString() %> ៛</div>
+        </div>
+      </label>
+    <% }) %>
+  </div>
+
+  <!-- Player Info -->
+  <div class="bg-[#1c1c26] rounded-2xl p-6 border border-gray-800 space-y-4">
+    <h3 class="font-semibold text-lg mb-2">ព័ត៌មានអ្នកលេង</h3>
+    
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Player ID <span class="text-red-400">*</span></label>
+      <input type="text" name="player_id" required placeholder="បញ្ចូល ID របស់អ្នក"
+        class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">ឈ្មោះក្នុងហ្គេម (ស្រេចចិត្ត)</label>
+      <input type="text" name="player_name" placeholder="ឈ្មោះអ្នកលេង"
+        class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">វិធីបង់ប្រាក់</label>
+      <select name="payment_method" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+        <option value="ABA">ABA Bank / KHQR</option>
+        <option value="Wing">Wing</option>
+        <option value="TrueMoney">TrueMoney</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">កំណត់ចំណាំ (ស្រេចចិត្ត)</label>
+      <input type="text" name="note" placeholder="..."
+        class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+    </div>
+  </div>
+
+  <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg shadow-orange-500/20">
+    បញ្ជាទិញឥឡូវនេះ
+  </button>
+</form>
+
+<!-- Payment Info Modal / Note -->
+<div class="mt-8 bg-yellow-900/20 border border-yellow-700/50 rounded-xl p-4 text-sm text-yellow-200">
+  <p class="font-semibold mb-1">📌 សម្គាល់៖</p>
+  <p>បន្ទាប់ពីបញ្ជាទិញ អ្នកនឹងទទួលបានលេខ Order។ សូមបង់ប្រាក់តាមគណនីខាងក្រោម ហើយផ្ញើរូបភាពវិក្កយបត្រមក Admin។</p>
+  <div class="mt-3 space-y-1 text-yellow-100">
+    <p>ABA: <%= settings.aba_account || 'xxx' %> (<%= settings.aba_name || 'Name' %>)</p>
+    <p>Wing: <%= settings.wing_account || 'xxx' %> (<%= settings.wing_name || 'Name' %>)</p>
+  </div>
+</div>
+
+<script>
+  // Package selection highlight
+  document.querySelectorAll('.pkg-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      card.querySelector('input').checked = true;
+    });
+  });
+
+  document.getElementById('orderForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'កំពុងដំណើរការ...';
+
+    const data = Object.fromEntries(new FormData(form));
+    
+    try {
+      const res = await fetch('/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.success) {
+        window.location.href = '/order/' + result.order_id;
+      } else {
+        alert(result.message || 'មានបញ្ហា');
+        btn.disabled = false;
+        btn.textContent = 'បញ្ជាទិញឥឡូវនេះ';
+      }
+    } catch (err) {
+      alert('មានបញ្ហាបណ្តាញ');
+      btn.disabled = false;
+      btn.textContent = 'បញ្ជាទិញឥឡូវនេះ';
+    }
+  });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | <%= settings.store_name_km || 'Game Top-up' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Kantumruy Pro', system-ui, sans-serif; }
+    body { 
+  background-color: #0a0a0f;
+  background-image: url('https://cdn.pixabay.com/photo/2022/11/19/11/54/angkor-wat-7601878_1280.jpg');
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: 180% auto;
+  background-attachment: fixed;
+  color: #e5e5e5;
+  animation: panLeftRight 18s ease-in-out infinite alternate;
+}
+
+@keyframes panLeftRight {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+    
+    .glass {
+      background: rgba(22, 22, 30, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    
+    .card-game {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      background: linear-gradient(145deg, #16161f, #12121a);
+    }
+    .card-game:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(249, 115, 22, 0.25);
+      border-color: rgba(249, 115, 22, 0.4) !important;
+    }
+    
+    .pkg-card {
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+      background: linear-gradient(145deg, #16161f, #12121a);
+    }
+    .pkg-card:hover, .pkg-card.selected {
+      border-color: #f97316;
+      background: linear-gradient(145deg, rgba(249,115,22,0.15), #16161f);
+      box-shadow: 0 0 20px rgba(249,115,22,0.15);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(249,115,22,0.35);
+    }
+    
+    .status-pending { background: #fbbf24; color: #000; }
+    .status-paid { background: #3b82f6; color: #fff; }
+    .status-processing { background: #8b5cf6; color: #fff; }
+    .status-completed { background: #22c55e; color: #fff; }
+    .status-cancelled { background: #ef4444; color: #fff; }
+    
+    .game-img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    
+    .hero-gradient {
+      background: radial-gradient(ellipse at top, rgba(249,115,22,0.12) 0%, transparent 60%);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Navbar -->
+  <nav class="glass sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 text-xl font-bold">
+        <span class="text-2xl">💎</span>
+        <span class="bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent">
+          <%= settings.store_name_km || 'ហាងពេជ្រ' %>
+        </span>
+      </a>
+      <div class="flex items-center gap-5 text-sm">
+        <a href="/check" class="text-gray-400 hover:text-orange-400 transition">ពិនិត្យ Order</a>
+        <a href="<%= settings.telegram || '#' %>" target="_blank" class="text-gray-400 hover:text-orange-400 transition">Telegram</a>
+        <a href="/admin/login" class="text-gray-600 hover:text-gray-400 text-xs">Admin</a>
+      </div>
+    </div>
+  </nav>
+  <main class="max-w-6xl mx-auto px-4 py-6">

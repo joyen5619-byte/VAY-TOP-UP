@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>* { font-family: 'Kantumruy Pro', system-ui, sans-serif; }</style>
+</head>
+<body class="bg-[#0f0f13] text-gray-200 min-h-screen">
+  <nav class="bg-[#16161d] border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+    <div class="font-bold text-orange-400">💎 Admin Panel</div>
+    <div class="flex gap-4 text-sm">
+      <a href="/admin" class="hover:text-orange-400">Dashboard</a>
+      <a href="/admin/packages" class="hover:text-orange-400">Packages</a>
+      <a href="/admin/settings" class="hover:text-orange-400">Settings</a>
+      <a href="/admin/logout" class="text-red-400">Logout</a>
+    </div>
+  </nav>
+
+  <div class="max-w-2xl mx-auto px-4 py-6">
+    <h2 class="text-xl font-semibold mb-6">ការកំណត់</h2>
+    
+    <% if (typeof query !== 'undefined' && query.success) { %>
+      <div class="bg-green-900/40 text-green-300 rounded-xl p-3 mb-4 text-center">រក្សាទុកជោគជ័យ!</div>
+    <% } %>
+
+    <form method="POST" action="/admin/settings" class="bg-[#1c1c26] rounded-2xl p-6 border border-gray-800 space-y-4">
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">ឈ្មោះហាង (ខ្មែរ)</label>
+        <input type="text" name="store_name_km" value="<%= settings.store_name_km || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">ឈ្មោះហាង (English)</label>
+        <input type="text" name="store_name" value="<%= settings.store_name || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">លេខទូរស័ព្ទ</label>
+        <input type="text" name="phone" value="<%= settings.phone || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">Telegram Link</label>
+        <input type="text" name="telegram" value="<%= settings.telegram || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">Facebook Link</label>
+        <input type="text" name="facebook" value="<%= settings.facebook || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">ABA Account</label>
+          <input type="text" name="aba_account" value="<%= settings.aba_account || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">ABA Name</label>
+          <input type="text" name="aba_name" value="<%= settings.aba_name || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Wing Account</label>
+          <input type="text" name="wing_account" value="<%= settings.wing_account || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Wing Name</label>
+          <input type="text" name="wing_name" value="<%= settings.wing_name || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">សារជូនដំណឹង</label>
+        <input type="text" name="notice" value="<%= settings.notice || '' %>" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-400 mb-1">QR Code Image URL</label>
+        <input type="text" name="qr_image" value="<%= settings.qr_image || '' %>" placeholder="https://example.com/qr.png ឬ /images/qr.png" class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+        <p class="text-xs text-gray-500 mt-1">ដាក់តំណរូប QR Code (ABA KHQR) របស់បង</p>
+      </div>
+      <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl">រក្សាទុក</button>
+    </form>
+  </div>
+</body>
+</html>

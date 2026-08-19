@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>* { font-family: 'Kantumruy Pro', system-ui, sans-serif; }</style>
+</head>
+<body class="bg-[#0f0f13] text-gray-200 min-h-screen">
+  <nav class="bg-[#16161d] border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+    <div class="font-bold text-orange-400">💎 Admin Panel</div>
+    <div class="flex gap-4 text-sm">
+      <a href="/admin" class="hover:text-orange-400">Dashboard</a>
+      <a href="/admin/packages" class="hover:text-orange-400">Packages</a>
+      <a href="/admin/settings" class="hover:text-orange-400">Settings</a>
+      <a href="/admin/logout" class="text-red-400">Logout</a>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <h2 class="text-xl font-semibold mb-4">កញ្ចប់ពេជ្រ (Packages)</h2>
+    <p class="text-gray-400 text-sm mb-6">ដើម្បីកែប្រែ Packages សូមកែឯកសារ <code class="bg-gray-800 px-1 rounded">database/packages.json</code> រួច Restart server។</p>
+    
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-[#1c1c26] text-gray-400">
+          <tr>
+            <th class="px-3 py-3 text-left">ID</th>
+            <th class="px-3 py-3 text-left">ហ្គេម</th>
+            <th class="px-3 py-3 text-left">ឈ្មោះ</th>
+            <th class="px-3 py-3 text-left">Diamonds</th>
+            <th class="px-3 py-3 text-left">តម្លៃ $</th>
+            <th class="px-3 py-3 text-left">តម្លៃ ៛</th>
+            <th class="px-3 py-3 text-left">Bonus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% packages.forEach(p => { %>
+          <tr class="border-b border-gray-800">
+            <td class="px-3 py-2 font-mono text-xs"><%= p.id %></td>
+            <td class="px-3 py-2"><%= p.game_id %></td>
+            <td class="px-3 py-2"><%= p.name %></td>
+            <td class="px-3 py-2"><%= p.diamonds %></td>
+            <td class="px-3 py-2">$<%= p.price %></td>
+            <td class="px-3 py-2"><%= p.price_khr.toLocaleString() %></td>
+            <td class="px-3 py-2"><%= p.bonus || 0 %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

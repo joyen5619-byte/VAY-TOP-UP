@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<!-- Hero -->
+<div class="hero-gradient text-center mb-12 pt-6 pb-4">
+  <h1 class="text-3xl md:text-5xl font-bold mb-3 tracking-tight">
+    <span class="bg-gradient-to-r from-orange-400 via-orange-500 to-amber-400 bg-clip-text text-transparent">
+      💎 បញ្ចូលពេជ្រ
+    </span>
+  </h1>
+  <p class="text-black-400 text-lg md:text-xl"><%= settings.notice || 'ដាក់ភ្លាម បានភ្លាម ១០០% សុវត្ថិភាព' %></p>
+</div>
+
+<!-- Games Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+  <% games.forEach(game => { %>
+    <a href="/game/<%= game.id %>" class="card-game rounded-2xl p-5 text-center border border-gray-800/80 group">
+      <% if (game.image) { %>
+        <img src="<%= game.image %>" alt="<%= game.name %>" class="game-img mx-auto mb-4 group-hover:scale-110 transition duration-300">
+      <% } else { %>
+        <div class="text-5xl mb-4"><%= game.icon %></div>
+      <% } %>
+      <h3 class="font-semibold text-base md:text-lg" style="color: <%= game.color %>"><%= game.name_km %></h3>
+      <p class="text-gray-500 text-xs mt-1.5">ដាក់ពេជ្រ / Top-up</p>
+    </a>
+  <% }) %>
+</div>
+
+<!-- Features -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
+  <div class="glass rounded-2xl p-6 text-center">
+    <div class="text-4xl mb-3">⚡</div>
+    <h4 class="font-semibold text-lg mb-1.5">ដាក់ភ្លាម បានភ្លាម</h4>
+    <p class="text-gray-400 text-sm">បន្ទាប់ពីបង់ប្រាក់ ពេជ្រចូលក្នុង 1–5 នាទី</p>
+  </div>
+  <div class="glass rounded-2xl p-6 text-center">
+    <div class="text-4xl mb-3">🔒</div>
+    <h4 class="font-semibold text-lg mb-1.5">សុវត្ថិភាព 100%</h4>
+    <p class="text-gray-400 text-sm">មិនសួរ Password ឬ OTP របស់អ្នក</p>
+  </div>
+  <div class="glass rounded-2xl p-6 text-center">
+    <div class="text-4xl mb-3">💰</div>
+    <h4 class="font-semibold text-lg mb-1.5">តម្លៃសមរម្យ</h4>
+    <p class="text-gray-400 text-sm">តម្លៃល្អបំផុត មាន Promotion ជាញឹកញាប់</p>
+  </div>
+</div>
+
+<!-- Payment Methods -->
+<div class="mt-14 text-center">
+  <h3 class="text-xl font-semibold mb-5 text-gray-300">វិធីបង់ប្រាក់</h3>
+  <div class="flex flex-wrap justify-center gap-3 text-sm">
+    <span class="glass px-5 py-2.5 rounded-full">ABA Bank / KHQR</span>
+    <span class="glass px-5 py-2.5 rounded-full">Wing</span>
+    <span class="glass px-5 py-2.5 rounded-full">TrueMoney</span>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

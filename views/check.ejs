@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<div class="max-w-md mx-auto">
+  <h1 class="text-2xl font-bold text-center mb-6">ពិនិត្យការបញ្ជាទិញ</h1>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="bg-red-900/30 border border-red-700 text-red-300 rounded-xl p-4 mb-4 text-center">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/check" class="bg-[#1c1c26] rounded-2xl p-6 border border-gray-800 space-y-4">
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">លេខ Order</label>
+      <input type="text" name="order_id" placeholder="ឧ. A1B2C3D4"
+        class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 uppercase">
+    </div>
+    <div class="text-center text-gray-500 text-sm">ឬ</div>
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Player ID</label>
+      <input type="text" name="player_id" placeholder="បញ្ចូល Player ID"
+        class="w-full bg-[#0f0f13] border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500">
+    </div>
+    <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-semibold">
+      ស្វែងរក
+    </button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

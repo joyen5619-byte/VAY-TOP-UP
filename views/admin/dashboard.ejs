@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Kantumruy Pro', system-ui, sans-serif; }
+    .status-pending { background: #fbbf24; color: #000; }
+    .status-paid { background: #3b82f6; color: #fff; }
+    .status-processing { background: #8b5cf6; color: #fff; }
+    .status-completed { background: #22c55e; color: #fff; }
+    .status-cancelled { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body class="bg-[#0f0f13] text-gray-200 min-h-screen">
+  <nav class="bg-[#16161d] border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+    <div class="font-bold text-orange-400">💎 Admin Panel</div>
+    <div class="flex gap-4 text-sm">
+      <a href="/admin" class="hover:text-orange-400">Dashboard</a>
+      <a href="/admin/packages" class="hover:text-orange-400">Packages</a>
+      <a href="/admin/settings" class="hover:text-orange-400">Settings</a>
+      <a href="/admin/logout" class="text-red-400">Logout</a>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+      <div class="bg-[#1c1c26] rounded-xl p-4 text-center border border-gray-800">
+        <div class="text-2xl font-bold"><%= stats.total %></div>
+        <div class="text-xs text-gray-400">សរុប</div>
+      </div>
+      <div class="bg-[#1c1c26] rounded-xl p-4 text-center border border-gray-800">
+        <div class="text-2xl font-bold text-yellow-400"><%= stats.pending %></div>
+        <div class="text-xs text-gray-400">រង់ចាំ</div>
+      </div>
+      <div class="bg-[#1c1c26] rounded-xl p-4 text-center border border-gray-800">
+        <div class="text-2xl font-bold text-blue-400"><%= stats.paid %></div>
+        <div class="text-xs text-gray-400">បានបង់</div>
+      </div>
+      <div class="bg-[#1c1c26] rounded-xl p-4 text-center border border-gray-800">
+        <div class="text-2xl font-bold text-green-400"><%= stats.completed %></div>
+        <div class="text-xs text-gray-400">បានបញ្ចប់</div>
+      </div>
+      <div class="bg-[#1c1c26] rounded-xl p-4 text-center border border-gray-800">
+        <div class="text-2xl font-bold text-orange-400"><%= stats.today %></div>
+        <div class="text-xs text-gray-400">ថ្ងៃនេះ</div>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mb-4">ការបញ្ជាទិញថ្មីៗ</h2>
+    
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-[#1c1c26] text-gray-400">
+          <tr>
+            <th class="px-3 py-3 text-left">Order</th>
+            <th class="px-3 py-3 text-left">ហ្គេម</th>
+            <th class="px-3 py-3 text-left">Player ID</th>
+            <th class="px-3 py-3 text-left">កញ្ចប់</th>
+            <th class="px-3 py-3 text-left">តម្លៃ</th>
+            <th class="px-3 py-3 text-left">ស្ថានភាព</th>
+            <th class="px-3 py-3 text-left">សកម្មភាព</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+          <tr class="border-b border-gray-800 hover:bg-[#1c1c26]/50">
+            <td class="px-3 py-3 font-mono text-orange-400"><%= o.id %></td>
+            <td class="px-3 py-3"><%= o.game_id.toUpperCase() %></td>
+            <td class="px-3 py-3 font-mono"><%= o.player_id %></td>
+            <td class="px-3 py-3"><%= o.package_name %></td>
+            <td class="px-3 py-3">$<%= o.price.toFixed(2) %></td>
+            <td class="px-3 py-3">
+              <span class="px-2 py-1 rounded-full text-xs status-<%= o.status %>"><%= o.status %></span>
+            </td>
+            <td class="px-3 py-3">
+              <select onchange="updateStatus('<%= o.id %>', this.value)" class="bg-[#0f0f13] border border-gray-700 rounded px-2 py-1 text-xs">
+                <option value="pending" <%= o.status==='pending'?'selected':'' %>>pending</option>
+                <option value="paid" <%= o.status==='paid'?'selected':'' %>>paid</option>
+                <option value="processing" <%= o.status==='processing'?'selected':'' %>>processing</option>
+                <option value="completed" <%= o.status==='completed'?'selected':'' %>>completed</option>
+                <option value="cancelled" <%= o.status==='cancelled'?'selected':'' %>>cancelled</option>
+              </select>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function updateStatus(id, status) {
+      const res = await fetch('/admin/order/' + id + '/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) location.reload();
+      else alert('Update failed');
+    }
+  </script>
+</body>
+</html>

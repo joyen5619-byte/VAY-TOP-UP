@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ff",
+    "name": "Free Fire",
+    "name_km": "Free Fire",
+    "icon": "🔥",
+    "color": "#FF6B00",
+    "active": true,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSelMp7wwKhwZKlIaDca6ljQC0kNp8UfA0fdipePYS7fQ&s=10"
+  },
+  {
+    "id": "mlbb",
+    "name": "Mobile Legends",
+    "name_km": "Mobile Legends",
+    "icon": "⚔️",
+    "color": "#1E90FF",
+    "active": true,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8likojtLAJ0niW8_4PLjLrkvgVYApCS01qfMkYxTs9g&s=10"
+  },
+  {
+    "id": "pubg",
+    "name": "PUBG Mobile",
+    "name_km": "PUBG Mobile",
+    "icon": "🎯",
+    "color": "#FFD700",
+    "active": true,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkNIXlDHkAs7UEAt0ipxwf5njb9HCS23fN-Nz4YHMERJYbQKZRu902xR42&s=10"
+  },
+  {
+    "id": "hok",
+    "name": "Honor of Kings",
+    "name_km": "Honor of Kings",
+    "icon": "👑",
+    "color": "#9B59B6",
+    "active": true,
+    "image": "https://cdn-icons-png.flaticon.com/128/2504/2504911.png"
+  },
+  {
+    "id": "genshin",
+    "name": "Genshin Impact",
+    "name_km": "Genshin Impact",
+    "icon": "🌀",
+    "color": "#5DADE2",
+    "active": true,
+    "image": "https://cdn-icons-png.flaticon.com/128/5968/5968779.png"
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "name_km": "Roblox",
+    "icon": "🧱",
+    "color": "#E74C3C",
+    "active": true,
+    "image": "https://cdn-icons-png.flaticon.com/128/5968/5968853.png"
+  },
+  {
+    "id": "codm",
+    "name": "Call of Duty",
+    "name_km": "Call of Duty Mobile",
+    "icon": "🔫",
+    "color": "#27AE60",
+    "active": true,
+    "image": "https://cdn-icons-png.flaticon.com/128/5969/5969101.png"
+  },
+  {
+    "id": "blood",
+    "name": "Blood Strike",
+    "name_km": "Blood Strike",
+    "icon": "🩸",
+    "color": "#C0392B",
+    "active": true,
+    "image": "https://cdn-icons-png.flaticon.com/128/2504/2504933.png"
+  }
+]
