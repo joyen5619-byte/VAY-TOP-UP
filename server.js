@@ -6,10 +6,35 @@ const path = require('path');
 const fs = require('fs');
 const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
-
+const helmet = require('helmet')
 const app = express();
 const PORT = process.env.PORT || 3000;
+// ========== SECURITY ==========
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "https://cdn.tailwindcss.com", "'unsafe-inline'"],
+      styleSrc: ["'self'", "https://fonts.googleapis.com", "'unsafe-inline'"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      imgSrc: ["'self'", "data:", "https:"],
+      connectSrc: ["'self'"],
+      frameSrc: ["'none'"],
+      objectSrc: ["'none'"],
+      upgradeInsecureRequests: [],
+    },
+  },
+  hsts: {
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true
+  },
+  referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  frameguard: { action: "deny" },
+}));
 // ============ DATABASE (JSON files) ============
 const DB_DIR = path.join(__dirname, 'database');
 if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
@@ -131,10 +156,15 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(cookieParser());
 app.use(session({
-  secret: 'dalin-style-secret-key-change-me-2026',
+  secret: process.env.SESSION_SECRET || 'dalin-style-secret-key-change-me-2026',
   resave: false,
-  saveUninitialized: true,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 }
+  saveUninitialized: false,          // ប្តូរពី true → false
+  cookie: {
+    maxAge: 24 * 60 * 60 * 1000,     // 1 ថ្ងៃ
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',  // សំខាន់!
+    sameSite: 'lax'                  // ការពារ CSRF
+  }
 }));
 
 // Make settings available to all views
